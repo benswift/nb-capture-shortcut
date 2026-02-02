@@ -8,21 +8,21 @@
 #include 'actions/web'
 #include 'actions/calendar'
 
-const repo = "nb"
+const repo = 'nb'
 
 @pullUrl = "working-copy://x-callback-url/pull?repo={repo}&x-success=shortcuts://run-shortcut"
 openXCallbackURL(pullUrl)
+nothing()
 
-@input = ShortcutInput
-@note = listen()
+@note = askForInput(prompt: "Note", type: "Text")
 
 @today = CurrentDate
-@dateStr = formatDate(today, "None", "yyyyMMdd")
+@dateStr = formatDate(today, 'None', 'yyyyMMdd')
 @filename = "{dateStr}.md"
-@timestamp = formatDate(today, "None", "HH:mm")
+@timestamp = formatDate(today, 'None', 'HH:mm')
 
-if input {
-    @entry = "\n- {timestamp}: {note}\n  {input}"
+if ShortcutInput {
+    @entry = "\n- {timestamp}: {note}\n  {ShortcutInput}"
 } else {
     @entry = "\n- {timestamp}: {note}"
 }
@@ -30,11 +30,13 @@ if input {
 @encodedEntry = urlEncode(entry)
 @writeUrl = "working-copy://x-callback-url/write?repo={repo}&path={filename}&text={encodedEntry}&mode=append&x-success=shortcuts://run-shortcut"
 openXCallbackURL(writeUrl)
+nothing()
 
 @commitMsg = "capture: {timestamp}"
 @encodedMsg = urlEncode(commitMsg)
 @commitUrl = "working-copy://x-callback-url/commit?repo={repo}&message={encodedMsg}&x-success=shortcuts://run-shortcut"
 openXCallbackURL(commitUrl)
+nothing()
 
 @pushUrl = "working-copy://x-callback-url/push?repo={repo}&x-success=shortcuts://run-shortcut"
 openXCallbackURL(pushUrl)
