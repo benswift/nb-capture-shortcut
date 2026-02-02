@@ -1,0 +1,40 @@
+#define name NB Capture
+#define color blue
+#define glyph microphone
+#define inputs url
+#define from sharesheet, quickactions
+
+#include 'actions/text'
+#include 'actions/web'
+#include 'actions/calendar'
+
+const repo = "nb"
+
+@pullUrl = "working-copy://x-callback-url/pull?repo={repo}&x-success=shortcuts://run-shortcut"
+openXCallbackURL(pullUrl)
+
+@input = ShortcutInput
+@note = listen()
+
+@today = CurrentDate
+@dateStr = formatDate(today, "None", "yyyyMMdd")
+@filename = "{dateStr}.md"
+@timestamp = formatDate(today, "None", "HH:mm")
+
+if input {
+    @entry = "\n- {timestamp}: {note}\n  {input}"
+} else {
+    @entry = "\n- {timestamp}: {note}"
+}
+
+@encodedEntry = urlEncode(entry)
+@writeUrl = "working-copy://x-callback-url/write?repo={repo}&path={filename}&text={encodedEntry}&mode=append&x-success=shortcuts://run-shortcut"
+openXCallbackURL(writeUrl)
+
+@commitMsg = "capture: {timestamp}"
+@encodedMsg = urlEncode(commitMsg)
+@commitUrl = "working-copy://x-callback-url/commit?repo={repo}&message={encodedMsg}&x-success=shortcuts://run-shortcut"
+openXCallbackURL(commitUrl)
+
+@pushUrl = "working-copy://x-callback-url/push?repo={repo}&x-success=shortcuts://run-shortcut"
+openXCallbackURL(pushUrl)
