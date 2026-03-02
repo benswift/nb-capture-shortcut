@@ -1,6 +1,8 @@
 # nb-capture-shortcut
 
-An iOS Shortcut for quick voice note capture, synced to an [nb](https://xwmx.github.io/nb/) notebook via [Working Copy](https://workingcopy.app/).
+An iOS Shortcut for quick voice note capture, synced to an
+[nb](https://xwmx.github.io/nb/) notebook via
+[Working Copy](https://workingcopy.app/).
 
 Written in [Cherri](https://cherrilang.org/).
 
@@ -19,11 +21,13 @@ Written in [Cherri](https://cherrilang.org/).
 ### Note format
 
 Action button:
+
 ```
 - 14:30: Your dictated note here
 ```
 
 Share sheet:
+
 ```
 - 14:30: Your dictated note here
   https://example.com/article
@@ -41,7 +45,8 @@ Share sheet:
 cherri nb-capture.cherri
 ```
 
-This produces `NB Capture.shortcut` which can be imported into the Shortcuts app.
+This produces `NB Capture.shortcut` which can be imported into the Shortcuts
+app.
 
 ## Configuration
 
@@ -53,6 +58,8 @@ const repo = "your-repo-name"
 
 ## Notes
 
-- The shortcut uses Working Copy's x-callback-url scheme with `x-success` callbacks to chain operations
-- If the daily file doesn't exist, Working Copy's write with `mode=append` creates it
+- The shortcut uses Working Copy's x-callback-url scheme with `x-success`
+  callbacks to chain operations
+- If the daily file doesn't exist, Working Copy's write with `mode=append`
+  creates it
 - Dictation uses system defaults (language, stop trigger)

@@ -19,16 +19,28 @@ nothing()
 @today = CurrentDate
 @dateStr = formatDate(today, 'None', 'yyyyMMdd')
 @filename = "{dateStr}.md"
-@timestamp = formatDate(today, 'None', 'HH:mm')
+@timestamp = formatDate(today, 'None', 'HH:mm:ss')
+@dailyHeader = formatDate(today, 'None', 'yyyy-MM-dd')
+
+@readUrl = "working-copy://x-callback-url/read?repo={repo}&path={filename}&x-success=shortcuts://run-shortcut"
+@fileContent = openXCallbackURL(readUrl)
 
 if ShortcutInput {
-    @entry = "\n- {timestamp}: {note}\n  {ShortcutInput}"
+    @entry = "## {timestamp}\n\n{note}\n{ShortcutInput}"
 } else {
-    @entry = "\n- {timestamp}: {note}"
+    @entry = "## {timestamp}\n\n{note}"
 }
 
-@encodedEntry = urlEncode(entry)
-@writeUrl = "working-copy://x-callback-url/write?repo={repo}&path={filename}&text={encodedEntry}&mode=append&x-success=shortcuts://run-shortcut"
+if fileContent {
+    @textToWrite = "\n{entry}"
+    @writeMode = "append"
+} else {
+    @textToWrite = "# Daily {dailyHeader}\n\n{entry}"
+    @writeMode = "overwrite"
+}
+
+@encodedText = urlEncode(textToWrite)
+@writeUrl = "working-copy://x-callback-url/write?repo={repo}&path={filename}&text={encodedText}&mode={writeMode}&x-success=shortcuts://run-shortcut"
 openXCallbackURL(writeUrl)
 nothing()
 
